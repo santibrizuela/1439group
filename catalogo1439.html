@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1439 Group — Catálogo Mayorista</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#000;--surface:#0d0d0d;--surface2:#161616;--border:#1e1e1e;
+  --text:#fff;--muted:#888;--gold:#fffbf1;--gold-l:#eadbb4;
+  --r:12px;--r-sm:8px;
+  --nav-h:64px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.5;min-height:100vh;padding-top:var(--nav-h)}
+
+/* SITE NAV */
+.site-nav{position:fixed;top:0;left:0;width:100%;height:var(--nav-h);background:rgba(0,0,0,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,251,241,0.1);z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;transition:transform .35s ease}
+.site-nav.nav-hidden{transform:translateY(-100%)}
+.nav-brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.nav-brand-logo{height:36px;width:auto;object-fit:contain}
+.nav-brand-text{font-size:.8rem;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;font-size:.85rem;font-weight:500;letter-spacing:.06em;color:var(--gold-l);transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:#c9a84c;transition:width .25s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.nav-hamburger span{display:block;width:24px;height:2px;background:var(--gold)}
+@media(max-width:700px){
+  .nav-hamburger{display:flex}
+  .nav-links{display:none;position:fixed;top:var(--nav-h);left:0;width:100%;background:rgba(0,0,0,.97);flex-direction:column;padding:1.5rem 2rem;gap:1.25rem;border-bottom:1px solid rgba(255,251,241,0.1);z-index:999}
+  .nav-links.open{display:flex}
+}
+
+/* HEADER */
+header{position:sticky;top:var(--nav-h);z-index:100;background:rgba(0,0,0,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.h-inner{max-width:1400px;margin:0 auto;padding:.875rem 1.5rem;display:flex;align-items:center;gap:1rem}
+.logo-img{height:44px;width:auto;object-fit:contain}
+.h-div{width:1px;height:28px;background:var(--border)}
+.h-title{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:500}
+
+/* TABS */
+.tabs-bar{background:var(--bg);border-bottom:1px solid var(--border);position:sticky;z-index:90}
+.tabs-inner{max-width:1400px;margin:0 auto;padding:0 1.5rem;display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab-btn{background:none;border:none;color:var(--muted);font-size:.8125rem;font-weight:500;letter-spacing:.05em;padding:.875rem 1.25rem;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--gold-l);border-bottom-color:var(--gold-l)}
+
+/* DISCOUNT BAR */
+.disc-bar{background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:calc(var(--nav-h) + 114px);z-index:85}
+.disc-inner{max-width:1400px;margin:0 auto;padding:.5rem 1.5rem;display:flex;align-items:center;gap:.625rem;overflow-x:auto;scrollbar-width:none}
+.disc-inner::-webkit-scrollbar{display:none}
+.disc-label{font-size:.5625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.disc-btn{background:transparent;border:1px solid var(--border);color:var(--muted);font-size:.6875rem;font-weight:600;padding:.25rem .75rem;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .18s}
+.disc-btn:hover{color:var(--text);border-color:#444}
+.disc-btn.active{background:var(--gold-l);color:#000;border-color:var(--gold-l)}
+
+/* MAIN */
+main{max-width:1400px;margin:0 auto;padding:2rem 1.5rem 5rem}
+.sec-label{font-size:.6875rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+.sec-count{font-size:.875rem;color:var(--muted);margin-bottom:1.5rem}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem}
+
+/* CARD */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);border-color:#333;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.card-thumb{position:relative;aspect-ratio:1;overflow:hidden;background:#FFFBF1}
+.card-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .card-thumb img{transform:scale(1.04)}
+.card-badge{position:absolute;top:.625rem;left:.625rem;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);border-radius:var(--r-sm);padding:.25rem .5rem;font-size:.625rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-l);border:1px solid rgba(212,168,67,.3)}
+.card-body{padding:1rem 1.125rem 1.125rem}
+.card-name{font-size:.875rem;font-weight:600;line-height:1.3;margin-bottom:.5rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-from{font-size:.625rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.card-price{font-size:1.25rem;font-weight:700;color:var(--gold-l);margin-top:.125rem}
+.card-original{font-size:.6875rem;color:var(--muted);text-decoration:line-through;margin-top:.125rem;display:none}
+.card-original.show{display:block}
+.card-foot{margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.card-stock{display:flex;align-items:center;gap:.375rem;font-size:.625rem;color:#4ade80}
+.card-stock::before{content:'';width:6px;height:6px;border-radius:50%;background:#4ade80;flex-shrink:0}
+.card-cta{font-size:.6875rem;color:var(--muted);font-weight:500}
+.add-card-btn{display:flex;align-items:center;justify-content:center;gap:.375rem;padding:.5rem;background:transparent;border:1px solid var(--border);color:var(--muted);font-size:.75rem;font-weight:600;border-radius:var(--r-sm);cursor:pointer;transition:all .18s;flex:1}
+.add-card-btn:hover{border-color:var(--gold-l);color:var(--gold-l);background:rgba(234,219,180,.05)}
+.add-card-btn.added{border-color:#4ade80;color:#4ade80}
+.card-qty-row{display:flex;align-items:center;gap:.5rem;margin-top:.625rem}
+.card-qty-row-full{width:100%;margin-top:.625rem}
+.cqty-ctrl{display:flex;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);flex-shrink:0}
+.cqty-btn{background:none;border:none;color:var(--muted);font-size:1rem;width:28px;height:28px;cursor:pointer;transition:color .15s;display:flex;align-items:center;justify-content:center;line-height:1}
+.cqty-btn:hover{color:var(--gold-l)}
+.cqty-num{font-size:.8125rem;font-weight:700;min-width:1.375rem;text-align:center;color:var(--text)}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;padding:1rem}
+.overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;width:100%;max-width:900px;max-height:90vh;overflow-y:auto;position:relative;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.modal::-webkit-scrollbar{width:4px}
+.modal::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.modal-top{position:sticky;top:0;z-index:10;display:flex;justify-content:flex-end;padding:1rem 1rem 0;background:linear-gradient(var(--surface),transparent)}
+.close-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.125rem;transition:background .2s}
+.close-btn:hover{background:#222}
+.modal-body{padding:0 1.5rem 2rem}
+.m-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+@media(max-width:640px){.m-layout{grid-template-columns:1fr}}
+
+/* Gallery */
+.g-main{aspect-ratio:1;background:#fffbf1;border-radius:var(--r);overflow:hidden;margin-bottom:.625rem}
+.g-main img{width:100%;height:100%;object-fit:cover;transition:opacity .2s}
+.g-thumbs{display:flex;gap:.5rem;flex-wrap:wrap}
+.g-thumb{width:58px;height:58px;border-radius:var(--r-sm);overflow:hidden;cursor:pointer;border:2px solid transparent;transition:border-color .2s;background:var(--surface2);flex-shrink:0}
+.g-thumb.active{border-color:var(--gold-l)}
+.g-thumb img{width:100%;height:100%;object-fit:cover}
+
+/* Modal content */
+.m-name{font-size:1.375rem;font-weight:700;line-height:1.25;margin-bottom:1rem}
+.m-desc{font-size:.875rem;color:var(--muted);margin-bottom:1.25rem;line-height:1.6}
+.feat-list{list-style:none;margin-bottom:1.5rem}
+.feat-list li{font-size:.8125rem;padding:.3rem 0;display:flex;align-items:flex-start;gap:.5rem;color:#ccc;border-bottom:1px solid var(--border)}
+.feat-list li:last-child{border-bottom:none}
+.feat-list li::before{content:'✓';color:var(--gold-l);font-weight:700;flex-shrink:0;margin-top:1px}
+.m-extra{font-size:.8125rem;color:var(--muted);margin-bottom:1.25rem}
+
+/* VARIANT SELECTOR */
+.variant-section{margin-bottom:1.25rem}
+.variant-label{font-size:.5625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.variant-btns{display:flex;flex-wrap:wrap;gap:.375rem}
+.v-btn{background:var(--surface2);border:1px solid var(--border);color:#ccc;font-size:.75rem;padding:.375rem .75rem;border-radius:var(--r-sm);cursor:pointer;transition:all .15s;text-align:left;line-height:1.4}
+.v-btn:hover{border-color:#555;color:#fff}
+.v-btn.active{border-color:var(--gold-l);color:var(--gold-l);background:rgba(234,219,180,.07)}
+.v-stk{font-size:.5625rem;color:var(--muted);display:block}
+.v-btn.active .v-stk{color:rgba(234,219,180,.55)}
+
+/* SIMULATOR */
+.sim-section{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.125rem;margin-bottom:1.25rem}
+.sim-hd{font-size:.5625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.875rem}
+.sim-base{display:grid;grid-template-columns:1fr 1fr;gap:.625rem;margin-bottom:.875rem}
+.sim-box{background:var(--bg);border-radius:var(--r-sm);padding:.625rem .75rem}
+.sim-cur{font-size:.5rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.125rem}
+.sim-p{font-size:1.125rem;font-weight:700}
+.sim-disc-lbl{font-size:.5625rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.375rem}
+.sim-disc-btns{display:flex;gap:.375rem;flex-wrap:wrap;margin-bottom:.75rem}
+.sim-d{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:.6875rem;font-weight:600;padding:.25rem .75rem;border-radius:999px;cursor:pointer;transition:all .15s}
+.sim-d:hover{color:var(--text);border-color:#555}
+.sim-d.active{background:var(--gold-l);color:#000;border-color:var(--gold-l)}
+.sim-res{display:none;grid-template-columns:1fr 1fr;gap:.625rem}
+.sim-res.show{display:grid}
+.sim-res-box{background:var(--bg);border-radius:var(--r-sm);padding:.75rem}
+.sim-res-cur{font-size:.5rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.125rem}
+.sim-res-p{font-size:1.25rem;font-weight:700;color:var(--gold-l)}
+.sim-res-save{font-size:.625rem;color:#4ade80;margin-top:.25rem}
+
+/* ADD TO CART MODAL BUTTON */
+.modal-qty-row{display:flex;align-items:center;gap:.625rem;margin-bottom:.875rem}
+.mq-ctrl{display:flex;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);flex-shrink:0}
+.mq-btn{background:none;border:none;color:var(--muted);font-size:1.125rem;width:38px;height:44px;cursor:pointer;transition:color .15s;display:flex;align-items:center;justify-content:center;line-height:1}
+.mq-btn:hover{color:var(--gold-l)}
+.mq-num{font-size:1rem;font-weight:700;min-width:2rem;text-align:center;color:var(--text)}
+.add-modal-btn{display:flex;align-items:center;justify-content:center;gap:.625rem;flex:1;padding:.875rem;background:transparent;border:1px solid var(--gold-l);color:var(--gold-l);font-weight:700;font-size:.9375rem;border-radius:var(--r);cursor:pointer;transition:all .2s}
+.add-modal-btn:hover{background:rgba(234,219,180,.08)}
+.add-modal-btn.added{background:#4ade80;border-color:#4ade80;color:#000}
+
+/* Price table */
+.pt-title{font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.625rem}
+.pt{width:100%;border-collapse:collapse;margin-bottom:1.5rem;font-size:.875rem}
+.pt th{text-align:left;padding:.5rem .75rem;background:var(--surface2);color:var(--muted);font-size:.75rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+.pt th:first-child{border-radius:6px 0 0 6px}
+.pt th:last-child{border-radius:0 6px 6px 0;text-align:right}
+.pt td{padding:.625rem .75rem;border-bottom:1px solid var(--border);color:#ddd}
+.pt td:last-child{text-align:right;font-weight:600;color:var(--gold-l)}
+.pt tr:last-child td{border-bottom:none}
+.pt tr.best td{background:rgba(212,168,67,.05)}
+.best-tag{background:var(--gold);color:#000;font-size:.5625rem;font-weight:700;padding:.125rem .375rem;border-radius:999px;text-transform:uppercase;letter-spacing:.05em;margin-left:.375rem;vertical-align:middle}
+.m-note{font-size:.75rem;color:var(--muted);text-align:center;margin-bottom:1.25rem}
+
+/* WA button */
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:.625rem;width:100%;padding:.875rem;background:#25d366;color:#fff;font-weight:700;font-size:.9375rem;border-radius:var(--r);text-decoration:none;transition:background .2s,transform .1s}
+.wa-btn:hover{background:#20b858;transform:translateY(-1px)}
+.wa-btn:active{transform:translateY(0)}
+
+/* Fragrance grid */
+.frag-section-title{font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:1.25rem 0 .625rem}
+.frag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:.5rem;margin-bottom:1rem}
+.frag-item{cursor:pointer;text-align:center}
+.frag-item img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r-sm);border:2px solid var(--border);transition:border-color .2s}
+.frag-item:hover img,.frag-item.active img{border-color:var(--gold-l)}
+.frag-name{font-size:.5625rem;color:var(--muted);margin-top:.25rem;line-height:1.2}
+.frag-stk{font-size:.5rem;color:var(--muted);opacity:.7}
+
+/* CART DRAWER */
+.cart-scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1090}
+.cart-scrim.open{display:block}
+.cart-drawer{position:fixed;top:0;right:0;width:min(400px,100vw);height:100dvh;background:var(--surface);border-left:1px solid var(--border);z-index:1100;transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column}
+.cart-drawer.open{transform:translateX(0)}
+.cart-hd{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);flex-shrink:0}
+.cart-hd h3{font-size:.9rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.cart-close{background:none;border:none;color:var(--gold);font-size:1.5rem;cursor:pointer;opacity:.6;line-height:1}
+.cart-close:hover{opacity:1}
+.cart-body{flex:1;overflow-y:auto;padding:1rem 1.5rem}
+.cart-empty{color:var(--muted);font-size:.9rem;margin-top:2.5rem;text-align:center;line-height:1.7}
+.cart-item{display:flex;align-items:flex-start;gap:.75rem;padding:.9rem 0;border-bottom:1px solid var(--border)}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{font-size:.875rem;font-weight:600;margin-bottom:.15rem;line-height:1.3}
+.cart-item-variant{font-size:.78rem;color:var(--muted);margin-bottom:.4rem}
+.cart-item-price{font-size:.84rem;color:#c9a84c}
+.cart-controls{display:flex;align-items:center;gap:.35rem;flex-shrink:0}
+.cart-btn{width:26px;height:26px;border:1px solid var(--border);background:none;color:var(--text);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.cart-btn:hover{border-color:#c9a84c}
+.cart-qty{font-size:.875rem;min-width:20px;text-align:center}
+.cart-rm{background:none;border:none;color:var(--muted);opacity:.5;cursor:pointer;font-size:1.1rem;margin-left:.2rem;line-height:1}
+.cart-rm:hover{opacity:1}
+.cart-ft{padding:1.25rem 1.5rem;border-top:1px solid var(--border);flex-shrink:0}
+.cart-total{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:1rem}
+.cart-total span:last-child{font-weight:700;color:#c9a84c}
+.cart-disc-note{font-size:.72rem;color:#4ade80;margin-bottom:.75rem;margin-top:-.25rem}
+.cart-wa-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.9rem;background:#25d366;color:#fff;border:none;font-size:.875rem;font-weight:700;cursor:pointer;text-decoration:none;transition:opacity .2s;font-family:inherit}
+.cart-wa-btn:hover{opacity:.9}
+.cart-clear-btn{display:block;width:100%;margin-top:.75rem;padding:.6rem;background:none;border:1px solid var(--border);color:var(--muted);font-size:.75rem;cursor:pointer;letter-spacing:.08em;text-transform:uppercase;font-family:inherit;transition:border-color .2s}
+.cart-clear-btn:hover{border-color:#c9a84c}
+
+/* CART & WA FABs */
+.fab-stack{position:fixed;bottom:1.5rem;right:1.5rem;display:flex;flex-direction:column;align-items:center;gap:.75rem;z-index:200}
+.wa-fab{width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.35);transition:transform .2s,box-shadow .2s;text-decoration:none}
+.wa-fab:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(37,211,102,.45)}
+.cart-fab{position:relative;width:56px;height:56px;background:var(--surface);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.45);cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.cart-fab:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(0,0,0,.6);border-color:#333}
+.cart-fab-icon{font-size:1.375rem}
+.cart-fab-badge{position:absolute;top:-3px;right:-3px;background:#ef4444;color:#fff;font-size:.5rem;font-weight:700;min-width:18px;height:18px;border-radius:999px;display:none;align-items:center;justify-content:center;padding:0 4px;border:2px solid var(--bg)}
+.cart-fab-badge.show{display:flex}
+
+/* Responsive */
+@media(max-width:480px){
+  .grid{grid-template-columns:1fr 1fr;gap:.75rem}
+  main{padding:1.25rem 1rem 5rem}
+  .card-name{font-size:.8125rem}
+  .card-price{font-size:1.125rem}
+  .modal-body{padding:0 1rem 2rem}
+  .cart-drawer{max-width:100%}
+}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════ SITE NAV ════════════════════ -->
+<nav class="site-nav" id="siteNav">
+  <a href="index.html" class="nav-brand">
+    <img src="assets/logo.png" alt="1439 Group" class="nav-brand-logo" onerror="this.style.display='none'">
+    <span class="nav-brand-text">1439 Group</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="nosotros.html">Nosotros</a></li>
+    <li><a href="catalogo1439.html" class="active">Catálogo</a></li>
+    <li><a href="index.html#contacto">Contacto</a></li>
+  </ul>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<nav class="tabs-bar">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-cat="all">Todos</button>
+    <button class="tab-btn" data-cat="tecnologia">Tecnología</button>
+    <button class="tab-btn" data-cat="hogar">Hogar</button>
+    <button class="tab-btn" data-cat="deportes">Deportes & Oficial</button>
+    <button class="tab-btn" data-cat="moda">Moda</button>
+    <button class="tab-btn" data-cat="perfumeria">Perfumería</button>
+  </div>
+</nav>
+
+<main>
+  <div class="sec-label">Ofertas disponibles</div>
+  <div class="sec-count" id="countLabel"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<!-- Product modal -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <div class="modal-top">
+      <button class="close-btn" onclick="closeModal()" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<div class="cart-scrim" id="cartScrim" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-hd">
+    <h3>Tu pedido</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-ft" id="cartFt" style="display:none">
+    <div class="cart-total">
+      <span>Total aprox.</span>
+      <span id="cartTotalVal"></span>
+    </div>
+    <p class="cart-disc-note" id="cartDiscNote" style="display:none"></p>
+    <a href="#" class="cart-wa-btn" id="cartWaBtn" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.555 4.122 1.524 5.855L0 24l6.335-1.509A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.015-1.379l-.36-.214-3.73.889.905-3.635-.235-.373A9.818 9.818 0 1112 21.818z"/></svg>
+      Enviar pedido por WhatsApp
+    </a>
+    <button class="cart-clear-btn" onclick="clearCart()">Vaciar carrito</button>
+  </div>
+</div>
+
+<!-- FAB stack -->
+<div class="fab-stack">
+  <button class="cart-fab" id="cartFab" onclick="openCart()" aria-label="Ver carrito">
+    <span class="cart-fab-icon">🛒</span>
+    <span class="cart-fab-badge" id="cartBadge">0</span>
+  </button>
+  <a href="#" class="wa-fab" id="waFab" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.555 4.122 1.524 5.855L0 24l6.335-1.509A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.015-1.379l-.36-.214-3.73.889.905-3.635-.235-.373A9.818 9.818 0 1112 21.818z"/></svg>
+  </a>
+</div>
+
+<script>
+const WA   = '5491151758558';
+const RATE = 1500;
+const MK   = 1.37;
+
+function ars(n)       { return '$' + Math.round(n).toLocaleString('es-AR'); }
+function catARS(c)    { return Math.round(c * MK * RATE); }
+function discARS(c,d) { return Math.round(c * MK * (1 - d/100) * RATE); }
+function saveARS(c,d) { return Math.round(c * MK * (d/100) * RATE); }
+function catUSD(c)    { return c * MK; }
+function discUSD(c,d) { return c * MK * (1 - d/100); }
+function saveUSD(c,d) { return c * MK * (d/100); }
+
+const P = [
+  {
+    id:'airpods-pro2', name:'AirPods Pro 2 con Cancelación de Ruido',
+    cat:'tecnologia', badge:'Tech', costUSD:5.94, stock:200,
+    desc:'Aislá el ruido exterior y disfrutá de una experiencia de audio superior.',
+    feat:['Cancelación de sonido externo (ANC)','Excelente calidad de audio','Micrófono incorporado','Conexión Bluetooth','Estuche de carga','Diseño compacto y cómodo'],
+    prices:[{q:'1 unidad',p:'$12.250'},{q:'20 unidades',p:'$11.250'},{q:'40 unidades',p:'$11.000'},{q:'60 unidades',p:'$10.750',best:1}],
+    imgs:['1439catalogo/AIRPODS PRO 2 CON CANCELACIÓN DE RUIDO/AIRPODS PRO 2 CON CANCELACIÓN DE RUIDOProducto.png','1439catalogo/AIRPODS PRO 2 CON CANCELACIÓN DE RUIDO/AIRPODS PRO 2 CON CANCELACIÓN DE RUIDOBgBoxes.png.jpeg','1439catalogo/AIRPODS PRO 2 CON CANCELACIÓN DE RUIDO/AIRPODS PRO 2 CON CANCELACIÓN DE RUIDOGeminiAccion.png'],
+  },
+  {
+    id:'airpod-max', name:'Auriculares AirPod Max',
+    cat:'tecnologia', badge:'Premium', costUSD:9.00,
+    desc:'Sonido envolvente y diseño premium. Disponibles en 6 colores: Blanco, Negro, Naranja, Rojo, Violeta, Azul.',
+    feat:['Sonido envolvente de alta fidelidad','Diseño premium','6 colores disponibles','Stock para entrega inmediata','Excelente margen para revendedores'],
+    prices:[{q:'1 unidad',p:'$18.495'},{q:'25 unidades',p:'$17.100'},{q:'50 unidades',p:'$16.650'},{q:'90 unidades',p:'$16.280',best:1}],
+    imgs:['1439catalogo/AURICULARES AIRPOD MAX/AURICULARES AIRPOD MAXProducto.jpeg','1439catalogo/AURICULARES AIRPOD MAX/AURICULARES AIRPOD MAXAccion.png'],
+    variants:[{v:'Negro',stock:133},{v:'Blanco',stock:133},{v:'Violeta',stock:68},{v:'Azul',stock:70},{v:'Naranja',stock:67},{v:'Rojo',stock:68}],
+  },
+  {
+    id:'cable-plano', name:'Cable Plano Carga Rápida 4 en 1',
+    cat:'tecnologia', badge:'Accesorios', costUSD:0.76, stock:210,
+    desc:'USB-C / USB-A / Lightning. 1 metro, potencia 65W/27W, plano y resistente.',
+    feat:['Conector USB-C y USB-A','Conector USB-C y Lightning','1 metro de largo','Potencia 65W / 27W','Plano y resistente'],
+    prices:[{q:'20 unidades',p:'$1.565'},{q:'100 unidades',p:'$1.440'},{q:'250 unidades',p:'$1.405'},{q:'400 unidades',p:'$1.375',best:1}],
+    imgs:['1439catalogo/Cable Plano Carga Rápida 4 En 1 usb-a  Usb-c  Lightning/Cable Plano Carga Rápida 4 En 1 usb-a  Usb-c  Lightning Producto.png','1439catalogo/Cable Plano Carga Rápida 4 En 1 usb-a  Usb-c  Lightning/Cable Plano Carga Rápida 4 En 1 usb-a  Usb-c  Lightning Producto2GeminiUpgradeMedidas.png','1439catalogo/Cable Plano Carga Rápida 4 En 1 usb-a  Usb-c  Lightning/Cable Plano Carga Rápida 4 En 1 usb-a  Usb-c  LightningProductoGeminiAccion.png'],
+  },
+  {
+    id:'combo-cargador', name:'Combo Cargador USB-C 20W + Cable 1 Metro',
+    cat:'tecnologia', badge:'Combo', costUSD:2.50, stock:860,
+    desc:'Carga rápida para iPhone y dispositivos compatibles. Cable USB-C a Lightning o USB-C a USB-C.',
+    feat:['Cargador USB-C 20W','Cable USB-C a Lightning 1 metro','Compatibilidad con USB-C a USB-C','Excelente calidad','Ideal para reventa'],
+    prices:[{q:'1 unidad',p:'$5.500'},{q:'10 unidades',p:'$4.850'},{q:'20 unidades',p:'$4.650'},{q:'30 unidades',p:'$4.555',best:1}],
+    imgs:['1439catalogo/COMBO CARGADOR USB-C 20W + CABLE USB-C A LIGHTNING O USB-C A USB-C DE 1 METRO/COMBO CARGADOR USB-C 20W + CABLE USB-C A LIGHTNING O USB-C A USB-C DE 1 METROProducto.png','1439catalogo/COMBO CARGADOR USB-C 20W + CABLE USB-C A LIGHTNING O USB-C A USB-C DE 1 METRO/COMBO CARGADOR USB-C 20W + CABLE USB-C A LIGHTNING O USB-C A USB-C DE 1 METROGeminiAccionApple.png'],
+  },
+  {
+    id:'caloventor', name:'Caloventor Star Trak STC122 — 2000W',
+    cat:'hogar', badge:'Invierno', costUSD:10.80, stock:196,
+    desc:'Calefacción eficiente con 2 niveles de potencia, función ventilador y garantía oficial de 1 año.',
+    feat:['2 niveles: 1000W y 2000W','Función ventilador fría','Uso vertical y horizontal','Termostato regulable','Silencioso','Manija para transportar','Garantía oficial 1 año'],
+    extra:'Medidas: 240mm profundidad × 250mm alto × 120mm ancho',
+    prices:[{q:'1 unidad',p:'$22.200'},{q:'20 unidades',p:'$20.500'},{q:'45 unidades',p:'$20.000'},{q:'75 unidades',p:'$19.550',best:1}],
+    imgs:['1439catalogo/Caloventor Star Trak STC122 - 2000W/Caloventor Star Trak STC122 - 2000WProducto.png','1439catalogo/Caloventor Star Trak STC122 - 2000W/Caloventor Star Trak STC122 - 2000WProducto.jpeg','1439catalogo/Caloventor Star Trak STC122 - 2000W/Caloventor Star Trak STC122 - 2000WGeminiAccion.png','1439catalogo/Caloventor Star Trak STC122 - 2000W/Caloventor Star Trak STC122 - 2000WProductoMedidas.png'],
+  },
+  {
+    id:'estufa', name:'Estufa Star Trak STH125 Halógena Fija 1200W',
+    cat:'hogar', badge:'Invierno', costUSD:15.99, stock:73,
+    desc:'Estufa halógena con 3 velas, 3 niveles de potencia y garantía de 1 año.',
+    feat:['3 velas halógenas','3 niveles: 400W / 800W / 1200W','Manija para transportar','Guarda cable incorporado','Diseño compacto','Garantía 1 año'],
+    extra:'Medidas: 350mm ancho × 480mm alto × 200mm prof.',
+    prices:[{q:'1 unidad',p:'$31.220'},{q:'15 unidades',p:'$30.230'},{q:'30 unidades',p:'$29.575'},{q:'50 unidades',p:'$28.920',best:1}],
+    imgs:['1439catalogo/ESTUFA STAR TRAK STH125 HALÓGENA FIJA 1200W/ESTUFA STAR TRAK STH125 HALÓGENA FIJA 1200WProductoOn.png','1439catalogo/ESTUFA STAR TRAK STH125 HALÓGENA FIJA 1200W/ESTUFA STAR TRAK STH125 HALÓGENA FIJA 1200WProducto.png','1439catalogo/ESTUFA STAR TRAK STH125 HALÓGENA FIJA 1200W/ESTUFA STAR TRAK STH125 HALÓGENA FIJA 1200WAccionGemini2Estudio.png','1439catalogo/ESTUFA STAR TRAK STH125 HALÓGENA FIJA 1200W/ESTUFA STAR TRAK STH125 HALÓGENA FIJA 1200WProductoMedidas.png'],
+  },
+  {
+    id:'mopa', name:'Mopa Escurridora Centrífuga',
+    cat:'hogar', badge:'Hogar', costUSD:7.00,
+    desc:'Olvidate de mojarte las manos. Rotación 360°, súper absorbente y mango regulable.',
+    feat:['Rotación 360°','Súper absorbente','Liviana y cómoda','Escurrido rápido','Mango regulable hasta 110 cm','Colores: Azul, Verde, Negro'],
+    prices:[{q:'1 unidad',p:'$13.570'},{q:'5 unidades',p:'$12.900'},{q:'25 unidades',p:'$12.215'},{q:'50 unidades',p:'$11.945',best:1}],
+    imgs:['1439catalogo/MOPA ESCURRIDORA CENTRÍFUGA/MOPA ESCURRIDORA CENTRÍFUGAProductoBlack2.png','1439catalogo/MOPA ESCURRIDORA CENTRÍFUGA/MOPA ESCURRIDORA CENTRÍFUGAGeminiAccion.png'],
+    variants:[{v:'Azul',stock:22},{v:'Verde',stock:25},{v:'Negra',stock:23}],
+  },
+  {
+    id:'pava', name:'Pava Eléctrica Opeka — Acero Inox. 2 Litros',
+    cat:'hogar', badge:'Hogar', costUSD:6.50, stock:103,
+    desc:'Hervidora de acero inoxidable, 2 litros. Ideal para hogar, oficina o negocio.',
+    feat:['Capacidad 2 litros','Potencia 1500W — 220V','Acero inoxidable','Base con rotación 360°','Luz LED indicadora','Calentamiento rápido','Diseño moderno y resistente'],
+    prices:[{q:'1 unidad',p:'$13.400'},{q:'20 unidades',p:'$12.300'},{q:'40 unidades',p:'$12.000'},{q:'60 unidades',p:'$11.750',best:1}],
+    imgs:['1439catalogo/PAVA ELÉCTRICA OPEKA HERVIDORA DE ACERO INOXIDABLE – 2 LITROS/PAVA ELÉCTRICA OPEKA HERVIDORA DE ACERO INOXIDABLE – 2 LITROSProducto.png','1439catalogo/PAVA ELÉCTRICA OPEKA HERVIDORA DE ACERO INOXIDABLE – 2 LITROS/PAVA ELÉCTRICA OPEKA HERVIDORA DE ACERO INOXIDABLE – 2 LITROSAccionGemini.png','1439catalogo/PAVA ELÉCTRICA OPEKA HERVIDORA DE ACERO INOXIDABLE – 2 LITROS/PAVA ELÉCTRICA OPEKA HERVIDORA DE ACERO INOXIDABLE – 2 LITROSBgBoxes.jpeg'],
+  },
+  {
+    id:'bandera', name:'Bandera Argentina',
+    cat:'deportes', badge:'Argentina', costUSD:1.19, stock:174,
+    desc:'150 × 90 cm. Ideal para colgar, exhibir o acompañar cada festejo patriótico.',
+    feat:['Medidas: 150 × 90 cm','Hueco para asta','Cordón de ajuste incluido','Liviana y resistente','Para eventos, balcones, negocios y escuelas'],
+    prices:[{q:'1 unidad',p:'$3.910'},{q:'30 unidades',p:'$3.595'},{q:'60 unidades',p:'$3.515'},{q:'90 unidades',p:'$3.440',best:1}],
+    imgs:['1439catalogo/BANDERA ARGENTINA/BANDERA ARGENTINAProducto.png','1439catalogo/BANDERA ARGENTINA/BANDERA ARGENTINAProductoBg1439.jpeg'],
+  },
+  {
+    id:'botella-afa', name:'Botella de Aluminio AFA Oficial — 500ml',
+    cat:'deportes', badge:'Oficial AFA', costUSD:2.47,
+    desc:'Llevá tu pasión por la Selección a todos lados. Producto oficial AFA, 4 modelos.',
+    feat:['Producto oficial AFA','Capacidad 500 ml','Tapa clicker de fácil apertura','Fabricada en aluminio','Diseño coleccionable','4 modelos disponibles'],
+    prices:[{q:'1 unidad',p:'$5.060'},{q:'24 unidades',p:'$4.650'},{q:'72 unidades',p:'$4.550'},{q:'120 unidades',p:'$4.450',best:1}],
+    imgs:['1439catalogo/BOTELLA DE ALUMINIO AFA OFICIAL/BOTELLA DE ALUMINIO AFA OFICIALProducto.png','1439catalogo/BOTELLA DE ALUMINIO AFA OFICIAL/BOTELLA DE ALUMINIO AFA OFICIALTodosBgBoxes.jpeg','1439catalogo/BOTELLA DE ALUMINIO AFA OFICIAL/BOTELLA DE ALUMINIO AFA OFICIALBgBoxes.jpeg','1439catalogo/BOTELLA DE ALUMINIO AFA OFICIAL/BOTELLA DE ALUMINIO AFA OFICIALMessiBgBoxes.jpeg','1439catalogo/BOTELLA DE ALUMINIO AFA OFICIAL/BOTELLA DE ALUMINIO AFA OFICIALDibuBgBoxes.jpeg','1439catalogo/BOTELLA DE ALUMINIO AFA OFICIAL/BOTELLA DE ALUMINIO AFA OFICIALFideBgBoxes.jpeg'],
+    variants:[{v:'Azul',stock:76},{v:'Blanco',stock:76},{v:'Celeste',stock:78},{v:'Gris',stock:78}],
+  },
+  {
+    id:'tobillera', name:'Tobillera de Compresión Deportiva',
+    cat:'deportes', badge:'Deporte', costUSD:0.79, stock:204,
+    desc:'Mayor estabilidad y comodidad para entrenar. Ajuste cruzado doble reforzado.',
+    feat:['Ajuste cruzado doble reforzado','Compresión regulable','Material transpirable','Diseño anatómico','Fácil de colocar','Ideal para Running, Fútbol, Gimnasio y Caminatas'],
+    prices:[{q:'1 unidad',p:'$1.625'},{q:'20 unidades',p:'$1.495'},{q:'40 unidades',p:'$1.405'},{q:'60 unidades',p:'$1.375',best:1}],
+    imgs:['1439catalogo/TOBILLERA DE COMPRESIÓN DEPORTIVA/TOBILLERA DE COMPRESIÓN DEPORTIVA.png','1439catalogo/TOBILLERA DE COMPRESIÓN DEPORTIVA/TOBILLERA DE COMPRESIÓN DEPORTIVA Edit.jpg','1439catalogo/TOBILLERA DE COMPRESIÓN DEPORTIVA/TOBILLERA DE COMPRESIÓN DEPORTIVA Doble.webp','1439catalogo/TOBILLERA DE COMPRESIÓN DEPORTIVA/TOBILLERA DE COMPRESIÓN DEPORTIVA GeminiPack2.png','1439catalogo/TOBILLERA DE COMPRESIÓN DEPORTIVA/TOBILLERA DE COMPRESIÓN DEPORTIVA ProductoMedidas.png'],
+  },
+  {
+    id:'album-panini', name:'Álbum Panini Oficial Brasil Tapa Blanda',
+    cat:'deportes', badge:'Panini', costUSD:6.10, stock:5477,
+    desc:'Álbum oficial Panini Brasil. Stock inmediato, envíos a todo el país.',
+    feat:['Producto oficial Panini','Álbum Brasil edición especial','Stock inmediato','Envíos a todo el país'],
+    prices:[{q:'1 unidad',p:'$13.500'},{q:'10 unidades',p:'$12.500'},{q:'20 unidades',p:'$11.000'},{q:'40 unidades',p:'$10.500'},{q:'100 unidades',p:'$9.800',best:1}],
+    imgs:['1439catalogo/ÁLBUM PANINI OFICIAL BRASIL/ALBUM PANINI OFICIALProducto.png'],
+  },
+  {
+    id:'kigurumi-adulto', name:'Kigurumi Stitch — Talle Adulto',
+    cat:'moda', badge:'Invierno', costUSD:7.65,
+    desc:'El abrigo más cómodo y divertido para este invierno. Tela suave y confortable.',
+    feat:['Tela suave y confortable','Diseño Stitch','Excelente abrigo','Ideal para casa, eventos o regalo','Talles: S — M — L — XL'],
+    prices:[{q:'1 unidad',p:'$15.750'},{q:'30 unidades',p:'$14.470'},{q:'65 unidades',p:'$14.150'},{q:'100 unidades',p:'$13.835',best:1}],
+    imgs:['1439catalogo/KIGURUMI STITCH TALLE DE ADULTO/KIGURUMI STITCH TALLE DE ADULTOProducto.png','1439catalogo/KIGURUMI STITCH TALLE DE ADULTO/KIGURUMI STITCH TALLE DE ADULTOGeminiAccion.png','1439catalogo/KIGURUMI STITCH TALLE DE ADULTO/KIGURUMI STITCH TALLE DE ADULTOGeminiAccion2edit.png'],
+    variants:[{v:'S',stock:40},{v:'M',stock:28},{v:'L',stock:13},{v:'XL',stock:18}],
+  },
+  {
+    id:'kigurumi-nino', name:'Kigurumi Stitch — Talle Niño',
+    cat:'moda', badge:'Invierno', costUSD:7.11,
+    desc:'Diseño Stitch, tela suave. Ideal para el invierno, pijamadas y disfraces.',
+    feat:['Diseño inspirado en Stitch','Tela suave y confortable','Ideal para invierno, pijamadas y disfraces','Talles: 100 — 110 — 120 — 130 — 140 cm'],
+    prices:[{q:'1 unidad',p:'$14.650'},{q:'30 unidades',p:'$13.885'},{q:'65 unidades',p:'$13.150'},{q:'100 unidades',p:'$12.860',best:1}],
+    imgs:['1439catalogo/KIGURUMI STITCH TALLE DE NIÑO/KIGURUMI STITCH TALLE DE NIÑOProducto.png','1439catalogo/KIGURUMI STITCH TALLE DE NIÑO/KIGURUMI STITCH TALLE DE NIÑOGeminiAccion.png','1439catalogo/KIGURUMI STITCH TALLE DE NIÑO/KIGURUMI STITCH TALLE DE NIÑOGeminiProducto.png'],
+    variants:[{v:'Talle 100',stock:13},{v:'Talle 110',stock:15},{v:'Talle 120',stock:23},{v:'Talle 130',stock:26},{v:'Talle 140',stock:31}],
+  },
+  {
+    id:'body-splash', name:'Body Splash Armaf Odyssey 250ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:5.10,
+    desc:'11 fragancias disponibles. Envase de 250ml. Elegí tu favorita o llevate varias para combinar.',
+    feat:['11 fragancias disponibles','Envase 250ml','Ideal para uso diario','Stock inmediato','Envíos a todo el país'],
+    prices:[{q:'1 unidad',p:'$10.490'},{q:'36 unidades',p:'$9.645'},{q:'54 unidades',p:'$9.435'},{q:'72 unidades',p:'$9.225',best:1}],
+    imgs:['1439catalogo/COMBO BODY SPLASH ARMAF ODYSSEY/COMBO BODY SPLASH ARMAF ODYSSEYProducto.png'],
+    frags:[
+      {n:'Aoud',     stock:6,  i:'1439catalogo/COMBO BODY SPLASH ARMAF ODYSSEY/BODYSPLASHARMAF/bodySplashArmafOdysseyAoud.jpeg'},
+      {n:'Aqua',     stock:23, i:'1439catalogo/COMBO BODY SPLASH ARMAF ODYSSEY/BODYSPLASHARMAF/bodySplashArmafOdysseyAqua.jpeg'},
+      {n:'Artisto',  stock:23, i:'1439catalogo/COMBO BODY SPLASH ARMAF ODYSSEY/BODYSPLASHARMAF/bodySplashArmafOdysseyArtisto.jpeg'},
+      {n:'Candee',   stock:23, i:'1439catalogo/COMBO BODY SPLASH ARMAF ODYSSEY/BODYSPLASHARMAF/bodySplashArmafOdysseyCandee.jpeg'},
+      {n:'Dubai',    stock:6,  i:'1439catalogo/COMBO BODY SPLASH ARMAF ODYSSEY/BODYSPLASHARMAF/bodySplashArmafOdysseyDubai.jpeg'},
+      {n:'Revolution',stock:24,i:'1439catalogo/COMBO BODY SPLASH ARMAF ODYSSEY/BODYSPLASHARMAF/bodySplashArmafOdysseyRevolution.jpeg'},
+      {n:'Wild One', stock:23, i:'1439catalogo/COMBO BODY SPLASH ARMAF ODYSSEY/BODYSPLASHARMAF/bodySplashArmafOdysseyWildOne.jpeg'},
+      {n:'Limoni',   stock:24, i:'1439catalogo/COMBO BODY SPLASH ARMAF ODYSSEY/BODYSPLASHARMAF/bodySplashOdysseyArmafLimoni.jpeg'},
+      {n:'Mandarin', stock:23, i:'1439catalogo/COMBO BODY SPLASH ARMAF ODYSSEY/BODYSPLASHARMAF/bodySplashOdysseyArmafMandarin.jpeg'},
+      {n:'Mandarin Sky',stock:22,i:'1439catalogo/COMBO BODY SPLASH ARMAF ODYSSEY/BODYSPLASHARMAF/bodySplashOdysseyArmafMandarinSky.jpeg'},
+      {n:'Mega',     stock:24, i:'1439catalogo/COMBO BODY SPLASH ARMAF ODYSSEY/BODYSPLASHARMAF/bodySplashOdysseyArmafMega.jpeg'},
+    ],
+  },
+  {
+    id:'afnan-9pm', name:'Afnan 9 PM EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:16.50, stock:7,
+    img:'1439catalogo/productosSinDescripcion/AFNAN 9 PM.png',
+    desc:'Eau de Parfum oriental amaderado. Ideal para la noche. 100ml.',
+    feat:['Eau de Parfum 100ml','Fragancia oriental amaderada','Ideal uso nocturno','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:34013},{min:5,label:'5 u.',ars:31292}],
+  },
+  {
+    id:'afnan-9am-dive', name:'Afnan 9AM Dive EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:12.57, stock:11,
+    img:'1439catalogo/productosSinDescripcion/AFNAN 9AM DIVE.png',
+    desc:'Eau de Parfum fresco acuático. Perfecto para el día. 100ml.',
+    feat:['Eau de Parfum 100ml','Fragancia fresca acuática','Ideal uso diurno','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:25831},{min:5,label:'5 u.',ars:23765},{min:10,label:'10 u.',ars:23248}],
+  },
+  {
+    id:'afnan-9pm-rebel', name:'Afnan 9PM Rebel EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:12.32, stock:1,
+    img:'1439catalogo/productosSinDescripcion/AFNAN 9PM REBEL EDP 100ML.png',
+    desc:'Eau de Parfum con carácter rebelde. Fragancia intensa y seductora. 100ml.',
+    feat:['Eau de Parfum 100ml','Fragancia intensa y seductora','Carácter rebelde','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:25318}],
+  },
+  {
+    id:'afnan-thuraty-electry', name:'Afnan Thuraty Electry EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:32.70, stock:18,
+    img:'1439catalogo/productosSinDescripcion/AFNAN THURATY ELECTRY.png',
+    desc:'Eau de Parfum eléctrico y audaz. Fragancia moderna y vibrante. 100ml.',
+    feat:['Eau de Parfum 100ml','Fragancia moderna y vibrante','Carácter eléctrico','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:67199},{min:5,label:'5 u.',ars:61823},{min:10,label:'10 u.',ars:60479},{min:20,label:'20 u.',ars:59135}],
+  },
+  {
+    id:'afnan-turathi-blue', name:'Afnan Turathi Blue EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:25.67, stock:9,
+    img:'1439catalogo/productosSinDescripcion/AFNAN TURATHI BLUE.png',
+    desc:'Eau de Parfum azul fresco y elegante. Fragancia oriental contemporánea. 100ml.',
+    feat:['Eau de Parfum 100ml','Fragancia oriental contemporánea','Fresco y elegante','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:52752},{min:5,label:'5 u.',ars:48532},{min:10,label:'10 u.',ars:47477}],
+  },
+  {
+    id:'al-haramain-dubai-night', name:'Al Haramain Amber Oud Dubai Night EDP 120ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:34.88, stock:0,
+    img:'1439catalogo/productosSinDescripcion/AL HARAMAIN AMBER OUD DUBAI NIGHT.png',
+    desc:'Eau de Parfum con esencias de oud y ámbar. Fragancia exclusiva de Dubai. 120ml.',
+    feat:['Eau de Parfum 120ml','Esencias de oud y ámbar','Exclusiva de Dubai','Consultar stock','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:71678}],
+  },
+  {
+    id:'al-haramain-amber-gold', name:'Al Haramain Amber Oud Gold EDP 120ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:36.70, stock:52,
+    img:'1439catalogo/productosSinDescripcion/AL HARAMAIN AMBER OUD GOLD EAU DE PARFUM 120ML.png',
+    desc:'Eau de Parfum dorado con notas de oud y ámbar. Fragancia lujosa y sofisticada. 120ml.',
+    feat:['Eau de Parfum 120ml','Notas de oud y ámbar','Lujosa y sofisticada','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:75419},{min:5,label:'5 u.',ars:69385},{min:10,label:'10 u.',ars:67877},{min:20,label:'20 u.',ars:66369}],
+  },
+  {
+    id:'al-wataniah-sabah', name:'Al Wataniah Sabah Al Ward Sugar EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:39.79, stock:10,
+    img:'1439catalogo/productosSinDescripcion/AL WATANIAH SABAH AL WARD SUGAR.png',
+    desc:'Eau de Parfum floral azucarado. Fragancia dulce y romántica. 100ml.',
+    feat:['Eau de Parfum 100ml','Floral azucarado','Dulce y romántica','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:81768},{min:5,label:'5 u.',ars:75227},{min:10,label:'10 u.',ars:73591}],
+  },
+  {
+    id:'al-wataniah-shagaf', name:'Al Wataniah Shagaf Al Ward EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:13.35, stock:1,
+    img:'1439catalogo/productosSinDescripcion/AL WATANIAH SHAGAF AL WARD 100ML.png',
+    desc:'Eau de Parfum floral romántico. Fragancia delicada y femenina. 100ml.',
+    feat:['Eau de Parfum 100ml','Floral romántico','Delicada y femenina','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:27434}],
+  },
+  {
+    id:'album-panini-argentina', name:'Álbum Panini Oficial Tapa Dura',
+    cat:'deportes', badge:'Deportes', costUSD:7.67, stock:0,
+    img:'1439catalogo/productosSinDescripcion/ALBUM PANINI OFICIALProducto.png',
+    desc:'Álbum Panini oficial versión Argentina. Ideal para coleccionistas y fanáticos del fútbol.',
+    feat:['Versión oficial Argentina','Tapa dura premium','Ideal para coleccionistas','Consultar stock','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:15762}],
+  },
+  {
+    id:'anfar-dubai-chocolate', name:'Anfar Dubai Chocolate EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:23.98, stock:11,
+    img:'1439catalogo/productosSinDescripcion/ANFAR DUBAI CHOCOLATE 100ML.png',
+    desc:'Eau de Parfum con notas de chocolate de Dubai. Fragancia dulce y orientalista. 100ml.',
+    feat:['Eau de Parfum 100ml','Notas de chocolate','Fragancia orientalista','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:49279},{min:5,label:'5 u.',ars:45336},{min:10,label:'10 u.',ars:44351}],
+  },
+  {
+    id:'armaf-cheekmate-queen', name:'Armaf Cheekmate Queen EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:31.61, stock:21,
+    img:'1439catalogo/productosSinDescripcion/ARMAF CHEEKMATE QUEEN 100ML.png',
+    desc:'Eau de Parfum femenino audaz y poderoso. Fragancia floral amaderada de larga duración. 100ml.',
+    feat:['Eau de Parfum 100ml','Floral amaderado','Larga duración','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:64959},{min:5,label:'5 u.',ars:59762},{min:10,label:'10 u.',ars:58463},{min:20,label:'20 u.',ars:57164}],
+  },
+  {
+    id:'armaf-cdnuit-intense', name:'Armaf Club de Nuit Intense EDP 105ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:13.39, stock:0,
+    img:'1439catalogo/productosSinDescripcion/ARMAF CLUB DE NUIT INTENSE.png',
+    desc:'Eau de Parfum intenso y seductor. Inspirado en los grandes clásicos de la perfumería. 105ml.',
+    feat:['Eau de Parfum 105ml','Intenso y seductor','Clásico de la perfumería','Consultar stock','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:27516}],
+  },
+  {
+    id:'armaf-cdnuit-lionheart', name:'Armaf Club de Nuit Lionheart Man EDP 105ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:34.88, stock:21,
+    img:'1439catalogo/productosSinDescripcion/ARMAF CLUB DE NUIT LIONHEART MAN.png',
+    desc:'Eau de Parfum masculino valeroso y poderoso. Fragancia fresca especiada. 105ml.',
+    feat:['Eau de Parfum 105ml','Fresco especiado','Valeroso y poderoso','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:71678},{min:5,label:'5 u.',ars:65944},{min:10,label:'10 u.',ars:64510},{min:20,label:'20 u.',ars:63077}],
+  },
+  {
+    id:'armaf-cdnuit-maleka', name:'Armaf Club de Nuit Maleka EDP 105ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:35.43, stock:9,
+    img:'1439catalogo/productosSinDescripcion/ARMAF CLUB DE NUIT MALEKA.png',
+    desc:'Eau de Parfum femenino elegante y sofisticado. Fragancia floral oriental. 105ml.',
+    feat:['Eau de Parfum 105ml','Floral oriental','Elegante y sofisticado','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:72809},{min:5,label:'5 u.',ars:66984},{min:10,label:'10 u.',ars:65528}],
+  },
+  {
+    id:'armaf-cdnuit-sillage', name:'Armaf Club de Nuit Sillage EDP 105ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:13.00, stock:34,
+    img:'1439catalogo/productosSinDescripcion/ARMAF CLUB DE NUIT SILLAGE 105ML.png',
+    desc:'Eau de Parfum con una estela irresistible. Fragancia fresca y seductora. 105ml.',
+    feat:['Eau de Parfum 105ml','Estela irresistible','Fresca y seductora','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:26715},{min:5,label:'5 u.',ars:24578},{min:10,label:'10 u.',ars:24044},{min:20,label:'20 u.',ars:23509}],
+  },
+  {
+    id:'armaf-cdnuit-woman', name:'Armaf Club de Nuit Woman EDP 105ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:12.55, stock:13,
+    img:'1439catalogo/productosSinDescripcion/ARMAF CLUB DE NUIT WOMAN.png',
+    desc:'Eau de Parfum femenino del legendario Club de Nuit. Fragancia floral amaderada. 105ml.',
+    feat:['Eau de Parfum 105ml','Floral amaderado','Fragancia femenina icónica','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:25790},{min:5,label:'5 u.',ars:23727},{min:10,label:'10 u.',ars:23211}],
+  },
+  {
+    id:'armaf-island-bliss', name:'Armaf Island Bliss EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:54.50, stock:7,
+    img:'1439catalogo/productosSinDescripcion/ARMAF ISLAND BLISS.png',
+    desc:'Eau de Parfum tropical y paradisíaco. Fragancia fresca floral con esencia de isla. 100ml.',
+    feat:['Eau de Parfum 100ml','Tropical y paradisíaco','Fresco floral','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:111998},{min:5,label:'5 u.',ars:103038}],
+  },
+  {
+    id:'armaf-mandarin-sky', name:'Armaf Mandarin Sky EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:13.33, stock:44,
+    img:'1439catalogo/productosSinDescripcion/ARMAF MANDARIN SKY.png',
+    desc:'Eau de Parfum cítrico y fresco. Fragancia vibrante con notas de mandarina. 100ml.',
+    feat:['Eau de Parfum 100ml','Cítrico y fresco','Notas de mandarina','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:27393},{min:5,label:'5 u.',ars:25201},{min:10,label:'10 u.',ars:24654},{min:20,label:'20 u.',ars:24106}],
+  },
+  {
+    id:'armaf-odyssey-candee', name:'Armaf Odyssey Candee EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:14.58, stock:25,
+    img:'1439catalogo/productosSinDescripcion/ARMAF ODDYSEY CANDEE.png',
+    desc:'Eau de Parfum dulce y tentador. Fragancia con notas de caramelo y vainilla. 100ml.',
+    feat:['Eau de Parfum 100ml','Dulce y tentador','Notas de caramelo y vainilla','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:29962},{min:5,label:'5 u.',ars:27565},{min:10,label:'10 u.',ars:26966},{min:20,label:'20 u.',ars:26367}],
+  },
+  {
+    id:'armaf-odyssey-dubai-chocolate', name:'Armaf Odyssey Dubai Chocolate EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:17.44, stock:9,
+    img:'1439catalogo/productosSinDescripcion/ARMAF ODDYSEY DUBAI CHOCOLATE.png',
+    desc:'Eau de Parfum con tentadoras notas de chocolate de Dubai. Fragancia oriental y dulce. 100ml.',
+    feat:['Eau de Parfum 100ml','Notas de chocolate','Oriental y dulce','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:35839},{min:5,label:'5 u.',ars:32972}],
+  },
+  {
+    id:'armaf-odyssey-homme-white', name:'Armaf Odyssey Homme White Edition EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:9.25, stock:10,
+    img:'1439catalogo/productosSinDescripcion/ARMAF ODDYSEY HOMME WHITE EDITION.png',
+    desc:'Eau de Parfum masculino fresco y elegante. Edición blanca del icónico Odyssey. 100ml.',
+    feat:['Eau de Parfum 100ml','Fresco y elegante','Edición blanca','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:19009},{min:5,label:'5 u.',ars:17488},{min:10,label:'10 u.',ars:17108}],
+  },
+  {
+    id:'armaf-odyssey-wild-one', name:'Armaf Odyssey Wild One EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:9.40, stock:12,
+    img:'1439catalogo/productosSinDescripcion/ARMAF ODYSSEEY WILD ONE.png',
+    desc:'Eau de Parfum salvaje y libre. Fragancia aventurera con notas especiadas. 100ml.',
+    feat:['Eau de Parfum 100ml','Salvaje y libre','Notas especiadas','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:19317},{min:5,label:'5 u.',ars:17772},{min:10,label:'10 u.',ars:17385}],
+  },
+  {
+    id:'armaf-odyssey-aqua', name:'Armaf Odyssey Aqua Edition EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:13.39, stock:16,
+    img:'1439catalogo/productosSinDescripcion/ARMAF ODYSSEY AQUA EDITION EDP 100ML.png',
+    desc:'Eau de Parfum acuático refrescante. Edición aqua del icónico Odyssey. 100ml.',
+    feat:['Eau de Parfum 100ml','Acuático refrescante','Edición aqua','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:27516},{min:5,label:'5 u.',ars:25315},{min:10,label:'10 u.',ars:24764}],
+  },
+  {
+    id:'armaf-odyssey-bahamas', name:'Armaf Odyssey Bahamas EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:13.00, stock:6,
+    img:'1439catalogo/productosSinDescripcion/ARMAF ODYSSEY BAHAMAS 100ML.png',
+    desc:'Eau de Parfum tropical inspirado en las Bahamas. Fragancia fresca y paradisíaca. 100ml.',
+    feat:['Eau de Parfum 100ml','Tropical paradisíaco','Inspirado en las Bahamas','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:26715},{min:5,label:'5 u.',ars:24578}],
+  },
+  {
+    id:'armaf-odyssey-black-forest', name:'Armaf Odyssey Black Forest EDP 100ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:13.61, stock:16,
+    img:'1439catalogo/productosSinDescripcion/ARMAF ODYSSEY BLACK FOREST.png',
+    desc:'Eau de Parfum misterioso y profundo. Inspirado en el bosque negro, con notas amaderadas. 100ml.',
+    feat:['Eau de Parfum 100ml','Misterioso y profundo','Notas amaderadas','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:27969},{min:5,label:'5 u.',ars:25731},{min:10,label:'10 u.',ars:25172}],
+  },
+  {
+    id:'xerjoff-accento-tony-iommi-deified', name:'Xerjoff Tony Iommi EDP 50ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:11.50, stock:11,
+    img:'1439catalogo/productosSinDescripcion/XERJOFF TONY IOMMI DEIFIED 50ML.png',
+    desc:'Eau de Parfum floral frutal intenso. Fragancia de lujo de la prestigiosa casa Xerjoff. 50ml.',
+    feat:['Eau de Parfum 50ml','Floral frutal intenso','Casa Xerjoff de lujo','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:23633},{min:5,label:'5 u.',ars:21742}],
+  },
+  {
+    id:'xerjoff-accento-overdose', name:'Xerjoff Accento Overdose EDP 50ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:11.50, stock:9,
+    img:'1439catalogo/productosSinDescripcion/XERJOFF ACCENTO OVERDOSE 50ML.png',
+    desc:'Eau de Parfum floral frutal intenso. Fragancia de lujo de la prestigiosa casa Xerjoff. 50ml.',
+    feat:['Eau de Parfum 50ml','Floral frutal intenso','Casa Xerjoff de lujo','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:23633},{min:5,label:'5 u.',ars:21742}],
+  },
+  {
+    id:'xerjoff-erba-gold', name:'Xerjoff Erba Gold EDP 50ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:11.50, stock:10,
+    img:'1439catalogo/productosSinDescripcion/XERJOFF ERBA GOLD 50ML.png',
+    desc:'Eau de Parfum dorado y luminoso. Fragancia de lujo con notas frescas herbáceas. 50ml.',
+    feat:['Eau de Parfum 50ml','Dorado y luminoso','Notas herbáceas frescas','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:23633},{min:5,label:'5 u.',ars:21742},{min:10,label:'10 u.',ars:21270}],
+  },
+  {
+    id:'xerjoff-erba-pura', name:'Xerjoff Erba Pura EDP 50ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:11.50, stock:21,
+    img:'1439catalogo/productosSinDescripcion/XERJOFF ERBA PURA 50ML.png',
+    desc:'Eau de Parfum puro y natural. Fragancia de lujo refrescante con notas cítricas. 50ml.',
+    feat:['Eau de Parfum 50ml','Puro y natural','Notas cítricas refrescantes','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:23633},{min:5,label:'5 u.',ars:21742},{min:10,label:'10 u.',ars:21270},{min:20,label:'20 u.',ars:20797}],
+  },
+  {
+    id:'xerjoff-purple-accento', name:'Xerjoff Purple Accento EDP 50ml',
+    cat:'perfumeria', badge:'Perfumería', costUSD:11.50, stock:11,
+    img:'1439catalogo/productosSinDescripcion/XERJOFF PURPLE ACCENTO 50ML.png',
+    desc:'Eau de Parfum floral violáceo y sofisticado. Fragancia de lujo femenina de Xerjoff. 50ml.',
+    feat:['Eau de Parfum 50ml','Floral violáceo','Sofisticado y femenino','Stock disponible','Envíos a todo el país'],
+    mayorista:[{min:1,label:'1 u.',ars:23633},{min:5,label:'5 u.',ars:21742},{min:10,label:'10 u.',ars:21270}],
+  },
+];
+
+function enc(path) {
+  return path.split('/').map(s => encodeURIComponent(s)).join('/');
+}
+function stockLabel(p) {
+  if (p.variants) return p.variants.reduce((a,v) => a + v.stock, 0) + ' en stock';
+  if (p.frags)    return p.frags.reduce((a,f) => a + (f.stock||0), 0) + ' en stock';
+  return (p.stock||0) + ' en stock';
+}
+
+/* ── GLOBAL STATE ── */
+let globalDisc   = 0;
+let activeCat    = 'all';
+let modalProduct = null;
+let modalDisc    = 0;
+let modalQtyVal  = 1;
+
+/* ── CART STATE ── */
+const CART_KEY = 'cart_1439';
+let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+
+/* ── CART FUNCTIONS ── */
+function cartKey(id, variant) { return id + '::' + (variant || ''); }
+
+function addToCart(id, variant, qty = 1) {
+  const p = P.find(x => x.id === id);
+  if (!p) return;
+  const key = cartKey(id, variant);
+  const existing = cart.find(i => i.key === key);
+  if (existing) {
+    existing.qty += qty;
+  } else {
+    cart.push({ key, id, name: p.name, variant: variant || null, qty, costUSD: p.costUSD });
+  }
+  saveCart();
+  updateCartBadge();
+  if (document.getElementById('cartDrawer').classList.contains('open')) renderCartBody();
+}
+
+function cardQty(id, delta) {
+  const el = document.getElementById('cq-' + id);
+  if (!el) return;
+  el.textContent = Math.max(1, (parseInt(el.textContent) || 1) + delta);
+}
+
+function modalQty(delta) {
+  modalQtyVal = Math.max(1, modalQtyVal + delta);
+  const el = document.getElementById('mq-num');
+  if (el) el.textContent = modalQtyVal;
+}
+
+function removeFromCart(key) {
+  cart = cart.filter(i => i.key !== key);
+  saveCart();
+  updateCartBadge();
+  renderCartBody();
+}
+
+function updateQty(key, delta) {
+  const item = cart.find(i => i.key === key);
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  saveCart();
+  renderCartBody();
+}
+
+function clearCart() {
+  cart = [];
+  saveCart();
+  updateCartBadge();
+  renderCartBody();
+}
+
+function updateCartBadge() {
+  const total = cart.reduce((a, i) => a + i.qty, 0);
+  const badge = document.getElementById('cartBadge');
+  badge.textContent = total > 99 ? '99+' : total;
+  badge.classList.toggle('show', total > 0);
+}
+
+function buildWAMessage() {
+  if (!cart.length) return `https://wa.me/${WA}`;
+  let msg = 'Hola! Les paso mi pedido del catálogo *1439 Group* 📦\n\n';
+  let total = 0;
+  cart.forEach(item => {
+    const unitPrice = discARS(item.costUSD, globalDisc);
+    const sub = unitPrice * item.qty;
+    total += sub;
+    const vtag = item.variant ? ` (${item.variant})` : '';
+    msg += `• ${item.name}${vtag} × ${item.qty} u.  →  ${ars(sub)} ARS\n`;
+  });
+  msg += `\n*Total aprox.: ${ars(total)} ARS*`;
+  if (globalDisc > 0) msg += `\n_Con ${globalDisc}% de descuento aplicado_`;
+  msg += '\n\n¿Me confirman disponibilidad y coordinamos envío? ¡Gracias!';
+  return `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+}
+
+function renderCartBody() {
+  const body = document.getElementById('cartBody');
+  const ft   = document.getElementById('cartFt');
+
+  if (!cart.length) {
+    body.innerHTML = `<p class="cart-empty">Tu carrito está vacío.<br>Agregá productos desde el catálogo.</p>`;
+    ft.style.display = 'none';
+    return;
+  }
+
+  let total = 0;
+  body.innerHTML = cart.map(item => {
+    const unitPrice = discARS(item.costUSD, globalDisc);
+    const sub = unitPrice * item.qty;
+    total += sub;
+    const k = item.key.replace(/'/g, "\\'");
+    return `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <p class="cart-item-name">${item.name}</p>
+          ${item.variant ? `<p class="cart-item-variant">${item.variant}</p>` : ''}
+          <p class="cart-item-price">${ars(unitPrice)} c/u · ${ars(sub)}</p>
+        </div>
+        <div class="cart-controls">
+          <button class="cart-btn" onclick="updateQty('${k}',-1)">−</button>
+          <span class="cart-qty">${item.qty}</span>
+          <button class="cart-btn" onclick="updateQty('${k}',1)">+</button>
+          <button class="cart-rm" onclick="removeFromCart('${k}')" title="Quitar">✕</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('cartTotalVal').textContent = ars(total);
+  const note = document.getElementById('cartDiscNote');
+  if (globalDisc > 0) {
+    note.textContent = `Descuento del ${globalDisc}% aplicado`;
+    note.style.display = 'block';
+  } else {
+    note.style.display = 'none';
+  }
+  document.getElementById('cartWaBtn').href = buildWAMessage();
+  ft.style.display = 'block';
+}
+
+function openCart() {
+  closeModal();
+  renderCartBody();
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('cartScrim').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('cartScrim').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+/* ── GLOBAL DISCOUNT ── */
+function setGlobalDisc(btn, d) {
+  globalDisc = d;
+  document.querySelectorAll('.disc-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGrid(activeCat);
+  if (document.getElementById('cartDrawer').classList.contains('open')) renderCartBody();
+}
+
+/* ── PRODUCT GRID ── */
+function pImgs(p) { return p.imgs || [p.img]; }
+function pPrices(p) {
+  if (p.prices) return p.prices;
+  const rows = p.mayorista || [];
+  return rows.map((r, i) => ({ q: r.label, p: '$' + r.ars.toLocaleString('es-AR'), best: i === rows.length - 1 ? 1 : 0 }));
+}
+function renderGrid(cat) {
+  activeCat = cat;
+  const list = cat === 'all' ? P : P.filter(p => p.cat === cat);
+  document.getElementById('countLabel').textContent = list.length + ' producto' + (list.length !== 1 ? 's' : '');
+
+  document.getElementById('grid').innerHTML = list.map(p => {
+    const base = catARS(p.costUSD);
+    const disc = discARS(p.costUSD, globalDisc);
+    const showDisc = globalDisc > 0;
+    const needsModal = !!(p.variants || p.frags);
+    const addSection = needsModal
+      ? `<button class="add-card-btn card-qty-row-full" onclick="addFromCard(event,'${p.id}')">+ Elegir opción →</button>`
+      : `<div class="card-qty-row" onclick="event.stopPropagation()">
+           <div class="cqty-ctrl">
+             <button class="cqty-btn" onclick="cardQty('${p.id}',-1)">−</button>
+             <span class="cqty-num" id="cq-${p.id}">1</span>
+             <button class="cqty-btn" onclick="cardQty('${p.id}',1)">+</button>
+           </div>
+           <button class="add-card-btn" onclick="addFromCard(event,'${p.id}')">+ Agregar</button>
+         </div>`;
+    return `
+      <article class="card" onclick="openModal('${p.id}')">
+        <div class="card-thumb">
+          <img src="${enc(pImgs(p)[0])}" alt="${p.name}" loading="lazy">
+          <span class="card-badge">${p.badge}</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-name">${p.name}</h2>
+          <p class="card-from">${showDisc ? 'Con ' + globalDisc + '% desc.' : 'Precio catálogo'}</p>
+          <p class="card-price">${ars(showDisc ? disc : base)}</p>
+          <p class="card-original${showDisc ? ' show' : ''}">Antes: ${ars(base)}</p>
+          <div class="card-foot">
+            <span class="card-stock">${stockLabel(p)}</span>
+            <span class="card-cta">Ver más →</span>
+          </div>
+          ${addSection}
+        </div>
+      </article>`;
+  }).join('');
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGrid(btn.dataset.cat);
+  });
+});
+
+/* ── ADD FROM CARD ── */
+function addFromCard(e, id) {
+  e.stopPropagation();
+  const p = P.find(x => x.id === id);
+  if (!p) return;
+  if (p.variants || p.frags) {
+    openModal(id);
+    return;
+  }
+  const qtyEl = document.getElementById('cq-' + id);
+  const qty = qtyEl ? (parseInt(qtyEl.textContent) || 1) : 1;
+  addToCart(id, null, qty);
+  const btn = e.currentTarget;
+  btn.textContent = `✓ ${qty > 1 ? qty + ' u. ' : ''}Agregado`;
+  btn.classList.add('added');
+  setTimeout(() => {
+    btn.textContent = '+ Agregar';
+    btn.classList.remove('added');
+    if (qtyEl) qtyEl.textContent = '1';
+  }, 1400);
+}
+
+/* ── MODAL ── */
+function openModal(id) {
+  const p = P.find(x => x.id === id);
+  if (!p) return;
+  modalProduct = p;
+  modalDisc = globalDisc;
+
+  const _imgs = pImgs(p);
+  const thumbsHtml = _imgs.length > 1
+    ? '<div class="g-thumbs">' + _imgs.map((img, i) => `
+        <div class="g-thumb${i === 0 ? ' active' : ''}" onclick="setImg(${i})" id="gth${i}">
+          <img src="${enc(img)}" alt="" loading="lazy">
+        </div>`).join('') + '</div>'
+    : '';
+
+  const fragsHtml = p.frags
+    ? `<p class="frag-section-title">11 Fragancias disponibles</p>
+       <div class="frag-grid">` +
+      p.frags.map((f, i) => `
+        <div class="frag-item" id="fr${i}" onclick="setFrag(${i})">
+          <img src="${enc(f.i)}" alt="${f.n}" loading="lazy">
+          <p class="frag-name">${f.n}</p>
+          <p class="frag-stk">Stock: ${f.stock}</p>
+        </div>`).join('') + '</div>'
+    : '';
+
+  const variantLabel = p.id.includes('kigurumi') ? 'Talle' : 'Color';
+  const variantHtml = p.variants
+    ? `<div class="variant-section">
+        <p class="variant-label">${variantLabel} — Stock disponible</p>
+        <div class="variant-btns">` +
+      p.variants.map((v, i) => `
+        <button class="v-btn${i === 0 ? ' active' : ''}" onclick="setVariantBtn(this)">
+          ${v.v}<span class="v-stk">Stock: ${v.stock}</span>
+        </button>`).join('') +
+      `</div></div>`
+    : '';
+
+  const featHtml = p.feat
+    ? '<ul class="feat-list">' + p.feat.map(f => `<li>${f}</li>`).join('') + '</ul>'
+    : '';
+  const extraHtml = p.extra ? `<p class="m-extra">📐 ${p.extra}</p>` : '';
+
+  const baseA = catARS(p.costUSD);
+  const baseU = catUSD(p.costUSD);
+  const d = modalDisc;
+  const resShow = d > 0 ? ' show' : '';
+  const simHtml = `
+    <div class="sim-section">
+      <p class="sim-hd">💰 Precios</p>
+      <div class="sim-base">
+        <div class="sim-box"><p class="sim-cur">USD</p><p class="sim-p">$${baseU.toFixed(2)}</p></div>
+        <div class="sim-box"><p class="sim-cur">ARS aprox. (×$1.500)</p><p class="sim-p">${ars(baseA)}</p></div>
+      </div>
+      <p class="sim-disc-lbl">Aplicar descuento:</p>
+      <div class="sim-disc-btns">
+        <button class="sim-d${d===0?' active':''}" onclick="setModalDisc(this,0)">Sin desc.</button>
+        <button class="sim-d${d===5?' active':''}" onclick="setModalDisc(this,5)">5%</button>
+        <button class="sim-d${d===8?' active':''}" onclick="setModalDisc(this,8)">8%</button>
+        <button class="sim-d${d===10?' active':''}" onclick="setModalDisc(this,10)">10%</button>
+        <button class="sim-d${d===12?' active':''}" onclick="setModalDisc(this,12)">12%</button>
+      </div>
+      <div class="sim-res${resShow}" id="simRes">
+        <div class="sim-res-box"><p class="sim-res-cur">USD con descuento</p><p class="sim-res-p" id="simResU">$${discUSD(p.costUSD,d).toFixed(2)}</p><p class="sim-res-save" id="simSvU">−$${saveUSD(p.costUSD,d).toFixed(2)} ahorrado</p></div>
+        <div class="sim-res-box"><p class="sim-res-cur">ARS con descuento</p><p class="sim-res-p" id="simResA">${ars(discARS(p.costUSD,d))}</p><p class="sim-res-save" id="simSvA">−${ars(saveARS(p.costUSD,d))} ahorrado</p></div>
+      </div>
+    </div>`;
+
+  const priceRows = pPrices(p).map(pr => `
+    <tr${pr.best?' class="best"':''}>
+      <td>${pr.q}${pr.best?'<span class="best-tag">Mejor precio</span>':''}</td>
+      <td>${pr.p} c/u</td>
+    </tr>`).join('');
+
+  const waMsg = encodeURIComponent('Hola! Me interesa: ' + p.name + '. ¿Podés darme más información?');
+
+  document.getElementById('modalBody').innerHTML = `
+    <div class="m-layout">
+      <div>
+        <div class="g-main"><img src="${enc(_imgs[0])}" alt="${p.name}" id="gMainImg"></div>
+        ${thumbsHtml}
+        ${fragsHtml}
+      </div>
+      <div>
+        <h2 class="m-name">${p.name}</h2>
+        <p class="m-desc">${p.desc}</p>
+        ${variantHtml}
+        ${featHtml}
+        ${extraHtml}
+        ${simHtml}
+        <div class="modal-qty-row">
+          <div class="mq-ctrl">
+            <button class="mq-btn" onclick="modalQty(-1)">−</button>
+            <span class="mq-num" id="mq-num">1</span>
+            <button class="mq-btn" onclick="modalQty(1)">+</button>
+          </div>
+          <button class="add-modal-btn" id="addModalBtn" onclick="addFromModal()">🛒 Agregar al carrito</button>
+        </div>
+        <p class="pt-title">Precios mayoristas por cantidad</p>
+        <table class="pt">
+          <thead><tr><th>Cantidad</th><th>Precio unitario</th></tr></thead>
+          <tbody>${priceRows}</tbody>
+        </table>
+        <p class="m-note">✈️ Envíos a todo el país &nbsp;·&nbsp; Mientras más llevás, mejor precio</p>
+        <a href="https://wa.me/${WA}?text=${waMsg}" class="wa-btn" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.555 4.122 1.524 5.855L0 24l6.335-1.509A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.015-1.379l-.36-.214-3.73.889.905-3.635-.235-.373A9.818 9.818 0 1112 21.818z"/></svg>
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </div>`;
+
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('waFab').href = `https://wa.me/${WA}?text=${waMsg}`;
+}
+
+/* ── ADD FROM MODAL ── */
+function addFromModal() {
+  const p = modalProduct;
+  if (!p) return;
+  let variant = null;
+  if (p.variants) {
+    const ab = document.querySelector('.v-btn.active');
+    if (ab) variant = ab.childNodes[0].textContent.trim();
+  } else if (p.frags) {
+    const af = document.querySelector('.frag-item.active');
+    if (af) variant = af.querySelector('.frag-name')?.textContent.trim() || null;
+  }
+  const qty = modalQtyVal;
+  addToCart(p.id, variant, qty);
+  const btn = document.getElementById('addModalBtn');
+  if (btn) {
+    btn.textContent = `✓ ${qty} u. agregada${qty !== 1 ? 's' : ''}`;
+    btn.classList.add('added');
+    setTimeout(() => {
+      btn.textContent = '🛒 Agregar al carrito';
+      btn.classList.remove('added');
+      modalQtyVal = 1;
+      const numEl = document.getElementById('mq-num');
+      if (numEl) numEl.textContent = '1';
+    }, 1500);
+  }
+}
+
+/* ── GALLERY & VARIANTS ── */
+function setImg(i) {
+  if (!modalProduct) return;
+  document.getElementById('gMainImg').src = enc(modalProduct.imgs[i]);
+  document.querySelectorAll('.g-thumb').forEach((t,j) => t.classList.toggle('active', j === i));
+}
+function setFrag(i) {
+  if (!modalProduct || !modalProduct.frags) return;
+  document.getElementById('gMainImg').src = enc(modalProduct.frags[i].i);
+  document.querySelectorAll('.frag-item').forEach((f,j) => f.classList.toggle('active', j === i));
+}
+function setVariantBtn(btn) {
+  document.querySelectorAll('.v-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ── MODAL SIMULATOR ── */
+function setModalDisc(btn, d) {
+  if (!modalProduct) return;
+  modalDisc = d;
+  document.querySelectorAll('.sim-d').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const res = document.getElementById('simRes');
+  if (d === 0) { res.classList.remove('show'); return; }
+  const p = modalProduct;
+  res.classList.add('show');
+  document.getElementById('simResU').textContent = '$' + discUSD(p.costUSD,d).toFixed(2);
+  document.getElementById('simResA').textContent = ars(discARS(p.costUSD,d));
+  document.getElementById('simSvU').textContent  = '−$' + saveUSD(p.costUSD,d).toFixed(2) + ' ahorrado';
+  document.getElementById('simSvA').textContent  = '−' + ars(saveARS(p.costUSD,d)) + ' ahorrado';
+}
+
+/* ── CLOSE MODAL ── */
+function closeModal() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  document.getElementById('waFab').href = `https://wa.me/${WA}`;
+  modalProduct = null;
+  modalDisc = 0;
+  modalQtyVal = 1;
+}
+
+document.getElementById('overlay').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (document.getElementById('cartDrawer').classList.contains('open')) closeCart();
+    else closeModal();
+  }
+});
+
+/* ── NAVBAR SCROLL ── */
+let _prevY = 0;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const nav = document.getElementById('siteNav');
+  if (y > _prevY && y > 90) nav.classList.add('nav-hidden');
+  else nav.classList.remove('nav-hidden');
+  _prevY = y;
+}, { passive: true });
+document.getElementById('navHamburger').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+/* ── INIT ── */
+renderGrid('all');
+document.getElementById('waFab').href = `https://wa.me/${WA}`;
+const _openId = new URLSearchParams(location.search).get('open');
+if (_openId) openModal(_openId);
+</script>
+</body>
+</html>

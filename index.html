@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="1439 Group — Importadores mayoristas y minoristas. Stock constante, envíos a todo el país con Vía Cargo y Correo Argentino.">
+  <title>1439 Group | Importación Directa</title>
+  <style>
+    :root {
+      --bg: #000;
+      --surface: #0d0d0d;
+      --surface2: #141414;
+      --gold: #fffbf1;
+      --gold-l: #eadbb4;
+      --gold-d: #c9a84c;
+      --border: #1e1e1e;
+      --muted: #888;
+      --r: 12px;
+      --r-sm: 8px;
+      --nav-h: 64px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--gold);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ══════════ SITE NAV ══════════ */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: var(--nav-h);
+      background: rgba(0,0,0,.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      transition: transform .35s ease;
+    }
+    .site-nav.nav-hidden { transform: translateY(-100%); }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      text-decoration: none;
+    }
+    .nav-brand-logo { height: 36px; width: auto; object-fit: contain; }
+    .nav-brand-text {
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      color: var(--gold-l);
+      transition: color .2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold-d);
+      transition: width .25s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--gold); }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { width: 100%; }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 1001;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--gold);
+      transition: .3s;
+    }
+    @media (max-width: 700px) {
+      .nav-hamburger { display: flex; }
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: var(--nav-h); left: 0;
+        width: 100%;
+        background: rgba(0,0,0,.97);
+        flex-direction: column;
+        padding: 1.5rem 2rem;
+        gap: 1.25rem;
+        border-bottom: 1px solid var(--border);
+        z-index: 999;
+      }
+      .nav-links.open { display: flex; }
+    }
+
+    /* ══════════ HERO ══════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: calc(var(--nav-h) + 3rem) 2rem 5rem;
+      background: radial-gradient(ellipse at 50% 55%, #1c1300 0%, var(--bg) 65%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23c9a84c' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; max-width: 660px; }
+    .hero-logo {
+      height: 100px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 2.25rem;
+      filter: drop-shadow(0 0 40px rgba(201,168,76,.25));
+    }
+    .hero-tagline {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold-d);
+      margin-bottom: 1.25rem;
+    }
+    .hero-text {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--gold-l);
+      margin-bottom: 2.75rem;
+    }
+    .hero-cta {
+      display: inline-block;
+      padding: .9rem 2.5rem;
+      border: 1px solid var(--gold-d);
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .85rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: background .25s, color .25s;
+    }
+    .hero-cta:hover { background: var(--gold-d); color: #000; }
+
+    /* ══════════ FEATURED PRODUCTS ══════════ */
+    .featured {
+      padding: 5.5rem 2rem;
+      background: var(--surface);
+    }
+    .featured-inner { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold-d);
+      margin-bottom: .5rem;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--gold);
+      margin-bottom: .6rem;
+    }
+    .section-sub {
+      font-size: .9rem;
+      color: var(--gold-l);
+      opacity: .65;
+      margin-bottom: 3rem;
+    }
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.75rem;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .feat-card:hover {
+      transform: translateY(-2px);
+      border-color: #333;
+      box-shadow: 0 12px 40px rgba(0,0,0,.6);
+    }
+    .feat-thumb {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: #FFFBF1;
+    }
+    .feat-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+    .feat-card:hover .feat-thumb img { transform: scale(1.04); }
+    .feat-badge {
+      position: absolute;
+      top: .625rem; left: .625rem;
+      background: rgba(0,0,0,.75);
+      backdrop-filter: blur(8px);
+      border-radius: var(--r-sm);
+      padding: .25rem .5rem;
+      font-size: .625rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold-l);
+      border: 1px solid rgba(212,168,67,.3);
+    }
+    .feat-body { padding: 1rem 1.125rem 1.125rem; }
+    .feat-name {
+      font-size: .875rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: .5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .feat-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-l);
+    }
+    .feat-foot {
+      margin-top: .75rem;
+      padding-top: .75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .feat-cta {
+      font-size: .6875rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .see-all-wrap { text-align: center; }
+    .see-all-btn {
+      display: inline-block;
+      padding: .85rem 2.25rem;
+      border: 1px solid var(--border);
+      color: var(--gold-l);
+      text-decoration: none;
+      font-size: .85rem;
+      letter-spacing: .07em;
+      transition: border-color .2s, color .2s;
+    }
+    .see-all-btn:hover { border-color: var(--gold-d); color: var(--gold); }
+
+    /* ══════════ CONTACT ══════════ */
+    .contact {
+      padding: 5.5rem 2rem;
+      background: var(--bg);
+    }
+    .contact-inner { max-width: 720px; margin: 0 auto; }
+    .contact-form {
+      margin-top: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+    .form-field { display: flex; flex-direction: column; gap: .35rem; }
+    .form-field label {
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold-l);
+      opacity: .65;
+    }
+    .form-field input,
+    .form-field textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: .8rem 1rem;
+      font-size: .9rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .2s;
+      resize: none;
+      -webkit-appearance: none;
+    }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: rgba(255,251,241,.22); }
+    .form-field input:focus,
+    .form-field textarea:focus { border-color: var(--gold-d); }
+    .form-field textarea { min-height: 130px; }
+    .form-submit {
+      padding: .9rem 2.5rem;
+      background: var(--gold-d);
+      color: #000;
+      border: none;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: opacity .2s;
+      font-family: inherit;
+    }
+    .form-submit:hover { opacity: .85; }
+    .form-submit:disabled { opacity: .5; cursor: not-allowed; }
+    .form-success {
+      display: none;
+      background: rgba(201,168,76,.1);
+      border: 1px solid var(--gold-d);
+      color: var(--gold);
+      padding: 1rem 1.5rem;
+      font-size: .9rem;
+    }
+    .social-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px; height: 46px;
+      border: 1px solid var(--border);
+      color: var(--gold-l);
+      text-decoration: none;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .social-btn:hover {
+      border-color: var(--gold-d);
+      color: var(--gold);
+      background: rgba(201,168,76,.07);
+    }
+    .social-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+    /* ══════════ FOOTER ══════════ */
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 2rem;
+      text-align: center;
+    }
+    .footer p {
+      font-size: .78rem;
+      color: var(--gold-l);
+      opacity: .45;
+      letter-spacing: .05em;
+    }
+
+    /* ══════════ FAB STACK ══════════ */
+    .fab-stack {
+      position: fixed;
+      bottom: 1.5rem; right: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      z-index: 900;
+    }
+    .fab {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,.6);
+      cursor: pointer;
+      border: none;
+      transition: transform .2s, box-shadow .2s;
+      text-decoration: none;
+      position: relative;
+    }
+    .fab:hover { transform: scale(1.08); box-shadow: 0 6px 20px rgba(0,0,0,.7); }
+    .fab-cart { background: var(--gold-d); color: #000; }
+    .fab-wa   { background: #25d366; color: #fff; }
+    .fab-badge {
+      position: absolute;
+      top: -4px; right: -4px;
+      background: #e5383b;
+      color: #fff;
+      border-radius: 50%;
+      width: 18px; height: 18px;
+      font-size: .67rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .fab-badge.show { display: flex; }
+    .fab svg { width: 22px; height: 22px; fill: currentColor; }
+
+    /* ══════════ CART DRAWER ══════════ */
+    .cart-scrim {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.6);
+      z-index: 1100;
+    }
+    .cart-scrim.open { display: block; }
+    .cart-drawer {
+      position: fixed;
+      top: 0; right: 0;
+      width: min(400px,100vw);
+      height: 100dvh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .3s ease;
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .cart-hd h3 {
+      font-size: .9rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .cart-close {
+      background: none; border: none;
+      color: var(--gold); font-size: 1.5rem;
+      cursor: pointer; opacity: .6; line-height: 1;
+    }
+    .cart-close:hover { opacity: 1; }
+    .cart-body { flex: 1; overflow-y: auto; padding: 1rem 1.5rem; }
+    .cart-empty {
+      color: var(--gold-l); opacity: .5;
+      font-size: .9rem; margin-top: 2.5rem;
+      text-align: center; line-height: 1.7;
+    }
+    .cart-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      padding: .9rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-name { font-size: .875rem; font-weight: 600; margin-bottom: .15rem; line-height: 1.3; }
+    .cart-item-variant { font-size: .78rem; color: var(--gold-l); opacity: .6; margin-bottom: .4rem; }
+    .cart-item-price { font-size: .84rem; color: var(--gold-d); }
+    .cart-controls {
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      flex-shrink: 0;
+    }
+    .cart-btn {
+      width: 26px; height: 26px;
+      border: 1px solid var(--border);
+      background: none; color: var(--gold);
+      cursor: pointer; font-size: .9rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cart-btn:hover { border-color: var(--gold-d); }
+    .cart-qty { font-size: .875rem; min-width: 20px; text-align: center; }
+    .cart-rm {
+      background: none; border: none;
+      color: var(--gold-l); opacity: .4;
+      cursor: pointer; font-size: 1.1rem; margin-left: .2rem; line-height: 1;
+    }
+    .cart-rm:hover { opacity: .9; }
+    .cart-ft {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: .9rem;
+      margin-bottom: 1rem;
+    }
+    .cart-total span:last-child { font-weight: 700; color: var(--gold-d); }
+    .cart-wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      width: 100%;
+      padding: .9rem;
+      background: #25d366;
+      color: #fff;
+      border: none;
+      font-size: .875rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity .2s;
+      font-family: inherit;
+    }
+    .cart-wa-btn:hover { opacity: .9; }
+    .cart-clear {
+      display: block;
+      width: 100%;
+      margin-top: .75rem;
+      padding: .6rem;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--gold-l);
+      font-size: .75rem;
+      cursor: pointer;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-family: inherit;
+      transition: border-color .2s;
+    }
+    .cart-clear:hover { border-color: rgba(201,168,76,.4); }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════ NAVBAR ════════════════════ -->
+<nav class="site-nav" id="siteNav">
+  <a href="index.html" class="nav-brand">
+    <img src="assets/logo.png" alt="1439 Group" class="nav-brand-logo" onerror="this.style.display='none'">
+    <span class="nav-brand-text">1439 Group</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Inicio</a></li>
+    <li><a href="nosotros.html">Nosotros</a></li>
+    <li><a href="catalogo1439.html">Catálogo</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <img src="assets/logo.png" alt="1439 Group" class="hero-logo" onerror="this.style.opacity='0'">
+    <p class="hero-tagline">Importación Directa</p>
+    <p class="hero-text">
+      Somos importadores del producto que necesites.<br>
+      Trabajamos con distribución mayorista y minorista.<br>
+      Atención personalizada, stock constante, hacemos envíos a todo el país con Vía Cargo, Correo Argentino o el transporte que acordemos.
+    </p>
+    <a href="nosotros.html" class="hero-cta">Conocenos →</a>
+  </div>
+</section>
+
+<!-- ════════════════════ PRODUCTOS DESTACADOS ════════════════════ -->
+<section class="featured" id="destacados">
+  <div class="featured-inner">
+    <p class="section-label">Lo más pedido</p>
+    <h2 class="section-title">Productos más vendidos</h2>
+    <p class="section-sub">Los favoritos de nuestros clientes — disponibles con entrega inmediata</p>
+    <div class="feat-grid" id="featGrid"></div>
+    <div class="see-all-wrap">
+      <a href="catalogo1439.html" class="see-all-btn">Ver catálogo completo →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ CONTACTO ════════════════════ -->
+<section class="contact" id="contacto">
+  <div class="contact-inner">
+    <p class="section-label">Escribinos</p>
+    <h2 class="section-title">Contactanos</h2>
+    <p class="section-sub">Si necesitás importar algo podés contactarnos y te lo traemos</p>
+
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="f-nombre">Nombre</label>
+          <input type="text" id="f-nombre" name="nombre" placeholder="Tu nombre completo" required>
+        </div>
+        <div class="form-field">
+          <label for="f-tel">Teléfono</label>
+          <input type="tel" id="f-tel" name="telefono" placeholder="11 xxxx-xxxx">
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="f-mail">Email</label>
+        <input type="email" id="f-mail" name="email" placeholder="tu@email.com" required>
+      </div>
+      <div class="form-field">
+        <label for="f-msg">Mensaje</label>
+        <textarea id="f-msg" name="mensaje" placeholder="¿Qué producto necesitás? ¿Tenés alguna consulta?" required></textarea>
+      </div>
+      <button type="submit" class="form-submit" id="formSubmit">Enviar consulta</button>
+      <div class="form-success" id="formSuccess">
+        ¡Gracias! Tu mensaje fue enviado. Te respondemos a la brevedad. ✓
+      </div>
+    </form>
+
+    <div class="social-row">
+      <a href="https://www.instagram.com/1439group_/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/1439group" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="mailto:1439groupmarketing@gmail.com" class="social-btn" aria-label="Enviar correo">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="footer">
+  <p>Todos los derechos reservados © <span id="yr"></span> 1439 Group | Importación Directa.</p>
+</footer>
+
+<!-- ════════════════════ CART DRAWER ════════════════════ -->
+<div class="cart-scrim" id="cartScrim" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-hd">
+    <h3>Tu pedido</h3>
+    <button class="cart-close" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-ft" id="cartFt" style="display:none">
+    <div class="cart-total">
+      <span>Total aprox.</span>
+      <span id="cartTotal"></span>
+    </div>
+    <a href="#" id="cartWaBtn" class="cart-wa-btn" target="_blank">
+      <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Enviar pedido por WhatsApp
+    </a>
+    <button class="cart-clear" onclick="clearCart()">Vaciar carrito</button>
+  </div>
+</div>
+
+<!-- ════════════════════ FAB STACK ════════════════════ -->
+<div class="fab-stack">
+  <button class="fab fab-cart" onclick="openCart()" aria-label="Ver carrito">
+    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96C5 16.1 6.9 18 9 18h12v-2H9.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63H19c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0023.46 5H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+    <span class="fab-badge" id="cartBadge"></span>
+  </button>
+  <a href="https://wa.me/5491151758558" target="_blank" rel="noopener" class="fab fab-wa" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<script>
+const WA       = '5491151758558';
+const RATE     = 1500;
+const MK       = 1.37;
+const CART_KEY = 'cart_1439';
+
+function enc(p) { return p.split('/').map(s => encodeURIComponent(s)).join('/'); }
+
+const FEATURED = [
+  { id:'cable-plano', name:'Cable Plano Carga Rápida 4 en 1', badge:'Accesorios', price:'Desde $1.375 / u.',
+    img:'1439catalogo/Cable Plano Carga Rápida 4 En 1 usb-a  Usb-c  Lightning/Cable Plano Carga Rápida 4 En 1 usb-a  Usb-c  Lightning Producto.png' },
+  { id:'kigurumi-adulto', name:'Kigurumi Stitch — Talle Adulto', badge:'Moda', price:'Desde $13.835 / u.',
+    img:'1439catalogo/KIGURUMI STITCH TALLE DE ADULTO/KIGURUMI STITCH TALLE DE ADULTOProducto.png' },
+  { id:'estufa', name:'Estufa Star Trak STH125 Halógena 1200W', badge:'Invierno', price:'Desde $28.920 / u.',
+    img:'1439catalogo/ESTUFA STAR TRAK STH125 HALÓGENA FIJA 1200W/ESTUFA STAR TRAK STH125 HALÓGENA FIJA 1200WProductoOn.png' },
+  { id:'caloventor', name:'Caloventor Star Trak STC122 — 2000W', badge:'Invierno', price:'Desde $19.550 / u.',
+    img:'1439catalogo/Caloventor Star Trak STC122 - 2000W/Caloventor Star Trak STC122 - 2000WProducto.png' },
+  { id:'combo-cargador', name:'Combo Cargador USB-C 20W + Cable 1 Metro', badge:'Combo', price:'Desde $4.555 / u.',
+    img:'1439catalogo/COMBO CARGADOR USB-C 20W + CABLE USB-C A LIGHTNING O USB-C A USB-C DE 1 METRO/COMBO CARGADOR USB-C 20W + CABLE USB-C A LIGHTNING O USB-C A USB-C DE 1 METROProducto.png' },
+  { id:'body-splash', name:'Combo Body Splash Armaf Odyssey 250ml', badge:'Perfumería', price:'Desde $9.225 / u.',
+    img:'1439catalogo/COMBO BODY SPLASH ARMAF ODYSSEY/COMBO BODY SPLASH ARMAF ODYSSEYProducto.png' },
+  { id:'airpod-max', name:'Auriculares AirPod Max', badge:'Tech', price:'Desde $16.280 / u.',
+    img:'1439catalogo/AURICULARES AIRPOD MAX/AURICULARES AIRPOD MAXProducto.jpeg' },
+  { id:'pava', name:'Pava Eléctrica Opeka Hervidora 2 Litros', badge:'Hogar', price:'Desde $11.750 / u.',
+    img:'1439catalogo/PAVA ELÉCTRICA OPEKA HERVIDORA DE ACERO INOXIDABLE – 2 LITROS/PAVA ELÉCTRICA OPEKA HERVIDORA DE ACERO INOXIDABLE – 2 LITROSProducto.png' },
+];
+
+document.getElementById('featGrid').innerHTML = FEATURED.map(p => `
+  <a href="catalogo1439.html?open=${p.id}" class="feat-card">
+    <div class="feat-thumb">
+      <img src="${enc(p.img)}" alt="${p.name}" loading="lazy">
+      <span class="feat-badge">${p.badge}</span>
+    </div>
+    <div class="feat-body">
+      <h3 class="feat-name">${p.name}</h3>
+      <p class="feat-price">${p.price}</p>
+      <div class="feat-foot"><span class="feat-cta">Ver en catálogo →</span></div>
+    </div>
+  </a>`).join('');
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ── NAVBAR SCROLL ── */
+let prevY = 0;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const nav = document.getElementById('siteNav');
+  if (y > prevY && y > 90) nav.classList.add('nav-hidden');
+  else nav.classList.remove('nav-hidden');
+  prevY = y;
+}, { passive: true });
+
+/* ── MOBILE NAV ── */
+document.getElementById('navHamburger').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+
+/* ── CART ── */
+let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+function ars(n) { return '$' + Math.round(n).toLocaleString('es-AR'); }
+function catARS(c) { return Math.round(c * MK * RATE); }
+
+function updateCartBadge() {
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  const badge = document.getElementById('cartBadge');
+  badge.textContent = total;
+  badge.classList.toggle('show', total > 0);
+}
+
+function renderCartBody() {
+  const body = document.getElementById('cartBody');
+  const ft   = document.getElementById('cartFt');
+  if (!cart.length) {
+    body.innerHTML = '<p class="cart-empty">Tu carrito está vacío.<br>Agregá productos desde el catálogo.</p>';
+    ft.style.display = 'none';
+    return;
+  }
+  ft.style.display = '';
+  body.innerHTML = cart.map(item => {
+    const p = catARS(item.costUSD);
+    return `<div class="cart-item">
+      <div class="cart-item-info">
+        <p class="cart-item-name">${item.name}</p>
+        ${item.variant ? `<p class="cart-item-variant">${item.variant}</p>` : ''}
+        <p class="cart-item-price">${ars(p)} × ${item.qty} = ${ars(p * item.qty)}</p>
+      </div>
+      <div class="cart-controls">
+        <button class="cart-btn" onclick="updateQty('${item.key}',-1)">−</button>
+        <span class="cart-qty">${item.qty}</span>
+        <button class="cart-btn" onclick="updateQty('${item.key}',1)">+</button>
+        <button class="cart-rm" onclick="removeFromCart('${item.key}')" title="Eliminar">×</button>
+      </div>
+    </div>`;
+  }).join('');
+  const grand = cart.reduce((s, i) => s + catARS(i.costUSD) * i.qty, 0);
+  document.getElementById('cartTotal').textContent = ars(grand);
+  buildWALink();
+}
+
+function buildWALink() {
+  if (!cart.length) return;
+  let msg = 'Hola! Les paso mi pedido del catálogo *1439 Group* 📦\n\n';
+  cart.forEach(item => {
+    const p = catARS(item.costUSD);
+    const v = item.variant ? ` (${item.variant})` : '';
+    msg += `• ${item.name}${v} × ${item.qty} u.  →  ${ars(p * item.qty)} ARS\n`;
+  });
+  const total = cart.reduce((s, i) => s + catARS(i.costUSD) * i.qty, 0);
+  msg += `\n*Total aprox.: ${ars(total)} ARS*\n\n¿Me confirman disponibilidad y coordinamos envío? ¡Gracias!`;
+  document.getElementById('cartWaBtn').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+}
+
+function updateQty(key, delta) {
+  const item = cart.find(i => i.key === key);
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  saveCart(); renderCartBody(); updateCartBadge();
+}
+
+function removeFromCart(key) {
+  cart = cart.filter(i => i.key !== key);
+  saveCart(); renderCartBody(); updateCartBadge();
+}
+
+function clearCart() {
+  cart = []; saveCart(); updateCartBadge(); renderCartBody();
+}
+
+function openCart() {
+  cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+  renderCartBody(); updateCartBadge();
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('cartScrim').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('cartScrim').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ── CONTACT FORM ── */
+/* Para que el formulario envíe emails automáticamente:
+   1. Registrate gratis en formspree.io
+   2. Creá un form con destino 1439groupmarketing@gmail.com
+   3. Reemplazá 'YOUR_FORM_ID' con tu ID real (ej: 'xabcdefg')
+   Sin eso, al enviar se abre el cliente de correo del usuario. */
+const FORMSPREE_ID = 'YOUR_FORM_ID';
+
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('formSubmit');
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+
+  const nombre = document.getElementById('f-nombre').value.trim();
+  const tel    = document.getElementById('f-tel').value.trim();
+  const mail   = document.getElementById('f-mail').value.trim();
+  const msg    = document.getElementById('f-msg').value.trim();
+
+  let sent = false;
+
+  if (FORMSPREE_ID !== 'YOUR_FORM_ID') {
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: 'POST',
+        body: new FormData(e.target),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) sent = true;
+    } catch (_) {}
+  }
+
+  if (!sent) {
+    const body = `Nombre: ${nombre}\nTeléfono: ${tel}\nEmail: ${mail}\n\nMensaje:\n${msg}`;
+    window.open(`mailto:1439groupmarketing@gmail.com?subject=${encodeURIComponent('Consulta — 1439 Group')}&body=${encodeURIComponent(body)}`);
+    sent = true;
+  }
+
+  document.getElementById('formSuccess').style.display = 'block';
+  e.target.reset();
+  btn.disabled = false;
+  btn.textContent = 'Enviar consulta';
+});
+
+updateCartBadge();
+</script>
+</body>
+</html>
